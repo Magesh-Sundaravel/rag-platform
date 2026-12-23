@@ -38,8 +38,10 @@ each other — only `libs/*` (see ADR-0002).
 git clone git@github.com:Magesh-Sundaravel/rag-platform.git && cd rag-platform
 cp .env.example .env
 uv sync --all-packages   # install everything (uv workspace)
-make check               # lint + typecheck + tests
-make up                  # postgres + all 4 services via docker compose
+uv run ruff check . && uv run ruff format --check .   # lint
+uv run mypy .            # typecheck
+uv run pytest --cov      # tests
+docker compose up -d --build   # postgres + all 4 services
 curl localhost:8001/health
 ```
 

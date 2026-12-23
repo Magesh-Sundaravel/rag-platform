@@ -107,7 +107,6 @@ rag-platform/
 ├── uv.lock
 ├── .pre-commit-config.yaml
 ├── .env.example
-├── Makefile                        # dev, test, lint, typecheck, up, down
 └── README.md
 ```
 
@@ -155,7 +154,7 @@ TDD applies even to skeletons:
 
 - [ ] `git init` done; repo pushed to GitHub with `main` protected mindset (PR-based flow from Phase 1 on).
 - [ ] `uv sync` from a clean clone succeeds and installs all workspace members.
-- [ ] `make lint`, `make typecheck`, `make test` all pass locally.
+- [ ] Ruff, mypy and pytest all pass locally.
 - [ ] Coverage ≥ 90% on existing code.
 - [ ] `docker compose up` starts Postgres and all four services; all `/health` endpoints return 200.
 - [ ] `pre-commit run --all-files` passes.

@@ -73,11 +73,11 @@ GHA cache, no push). All on push to main + PRs. uv installed via
   coverage source = all `src/` dirs.
 - pre-commit: ruff, ruff-format, uv-lock check, standard hygiene hooks.
 
-## 8. Make targets
+## 8. Quality gates
 
-`make install | lint | fmt | typecheck | test | check (lint+typecheck+test) | up | down`
+`uv run ruff check .`, `uv run ruff format --check .`, `uv run mypy .`, `uv run pytest --cov`
 
 ## 9. Verification plan
 
-1. `uv sync` clean → 2. `make check` green → 3. `docker compose up -d` →
+1. `uv sync` clean → 2. quality gates green → 3. `docker compose up -d` →
    curl all 4 `/health` → 4. `pre-commit run --all-files` → 5. push, CI green.

@@ -20,7 +20,7 @@ def test_installs_provider_and_httpx_instrumentation_with_endpoint() -> None:
     with (
         patch("rag_common.tracing.trace.set_tracer_provider") as set_provider,
         patch("rag_common.tracing.OTLPSpanExporter") as exporter_cls,
-        patch("rag_common.tracing.HTTPXClientInstrumentor") as instrumentor_cls,
+        patch("opentelemetry.instrumentation.httpx.HTTPXClientInstrumentor") as instrumentor_cls,
     ):
         configure_tracing(settings)
 

@@ -143,33 +143,6 @@ for service in ingestion processing retrieval generation; do
 done
 ```
 
-## Cutover from the Postgres job queue (ADR-0009)
-
-Migration `0007` drops the `jobs` table without moving its rows to SQS. On an
-environment that already runs the old images, drain the old queue first:
-
-1. Stop new uploads: scale the `ingestion` service to 0 tasks.
-2. Let the old `processing` tasks finish the backlog. Wait until this
-   returns 0:
-
-```sql
-SELECT count(*) FROM jobs WHERE status IN ('pending', 'in_progress');
-```
-
-   Rows stuck in `in_progress` (from a crashed worker) never drain; note
-   their documents and continue.
-3. Run the migrations (next section), deploy the new images, and scale
-   `ingestion` back up.
-4. Any document still `pending` after cutover has no SQS message. Re-upload
-   the same file: ingestion re-sends the message for a pending duplicate
-   instead of returning 409. To list them:
-
-```sql
-SELECT id, filename FROM documents WHERE status = 'pending';
-```
-
-Fresh environments can skip this section.
-
 ## Database migrations and pgvector enablement
 
 After the infrastructure exists, enable the `vector` extension once per

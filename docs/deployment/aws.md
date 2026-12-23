@@ -77,6 +77,17 @@ Shared values:
 - `RAG_REQUEST_TIMEOUT_SECONDS=10.0`
 - `RAG_RETRIEVAL_RETRIES=2`
 
+Langfuse Cloud tracing (optional, ADR-0010), on `generation` and `retrieval` only:
+
+- `RAG_OTEL_EXPORTER_ENDPOINT=https://cloud.langfuse.com/api/public/otel/v1/traces`
+  through `service_environment`. Leave the `otel_exporter_endpoint` Terraform
+  variable unset, because it applies to all four services.
+- `OTEL_EXPORTER_OTLP_HEADERS` through `service_secrets`. Store this as one
+  secret, using a production-only Langfuse project:
+  `Authorization=Bearer%20<secret-key>,langfuse-project-id=<project-id>,x-langfuse-ingestion-version=4`
+- **Do not set `RAG_TRACE_CAPTURE_CONTENT` in production.** Unset means no
+  question, document or answer text is sent to Langfuse.
+
 AWS SDK / Bedrock auth:
 
 - The ECS task role supplies Bedrock permissions.

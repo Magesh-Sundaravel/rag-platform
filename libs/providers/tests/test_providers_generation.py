@@ -14,6 +14,7 @@ async def test_fake_cites_all_context_blocks() -> None:
     prompt = "Question: what?\n\n[1] first chunk text\n[2] second chunk text"
     result = await provider.generate(prompt)
     assert result.text == "Based on the provided context [1][2]: first chunk text"
+    assert result.model == "fake"
 
 
 async def test_fake_no_context_blocks() -> None:
@@ -54,6 +55,7 @@ async def test_bedrock_provider_maps_response() -> None:
     provider = BedrockGenerationProvider(client=client)
     result = await provider.generate("a prompt")
     assert result.text == "the answer [1]"
+    assert result.model == "amazon.nova-micro-v1:0"
     assert result.prompt_tokens == 12
     assert result.completion_tokens == 3
     call = client.converse.call_args

@@ -9,9 +9,10 @@ _CONTEXT_LINE = re.compile(r"^\[(\d+)\] (.*)$", re.MULTILINE)
 
 @dataclass
 class GenerationResult:
-    """The text and token usage produced by a generation call."""
+    """The text, model id and token usage produced by a generation call."""
 
     text: str
+    model: str
     prompt_tokens: int
     completion_tokens: int
 
@@ -58,6 +59,7 @@ class FakeGenerationProvider:
             text = f"Based on the provided context {citations}: {first_line}"
         return GenerationResult(
             text=text,
+            model="fake",
             prompt_tokens=len(prompt.split()),
             completion_tokens=len(text.split()),
         )

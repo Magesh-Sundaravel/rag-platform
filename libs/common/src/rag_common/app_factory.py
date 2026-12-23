@@ -43,7 +43,10 @@ def create_app(
     configure_tracing(settings)
     logger = get_logger(settings.service_name)
     app = FastAPI(title=title, version=version, lifespan=lifespan)
-    FastAPIInstrumentor.instrument_app(app)
+    # Health checks and per-message ASGI spans would drown out real requests.
+    FastAPIInstrumentor.instrument_app(
+        app, excluded_urls="/health$,/ready$", exclude_spans=["receive", "send"]
+    )
 
     @app.get("/health", tags=["ops"])
     async def health() -> dict[str, str]:

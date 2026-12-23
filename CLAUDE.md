@@ -47,7 +47,7 @@ A uv workspace with four FastAPI services (`services/*`) and shared libraries (`
 - **Providers (ADR-0006):** embeddings and generation go through protocols in `libs/providers`, selected by `RAG_EMBEDDING_PROVIDER` / `RAG_GENERATION_PROVIDER` (`fake` or `bedrock`). The default is `fake`, including in docker compose, and fake embeddings carry no semantic meaning. `processing` and `retrieval` must use the same embedding provider.
 - **Embedding dimension:** 1024 is set in `rag_db.models`, `rag_providers.embedding` and the migrations. Changing it needs a migration and re-embedding.
 - **App wiring:** every service is built by `rag_common.app_factory.create_app` (health endpoints, request logging, tracing). Raise `RagPlatformError` subclasses for domain errors; the factory renders them as the JSON error envelope. Settings subclass `BaseServiceSettings` and use the `RAG_` env prefix.
-- **Tracing (ADR-0008):** exporting is a no-op unless `RAG_OTEL_EXPORTER_ENDPOINT` is set.
+- **Tracing (ADR-0008, ADR-0010):** exporting is a no-op unless `RAG_OTEL_EXPORTER_ENDPOINT` is set; in production it targets Langfuse Cloud, a third party. `ContentFreeExporter` strips exception messages from all exported spans. All `langfuse.*` attributes live in `generation/observability.py`; put text on a span only through its redacting, capture-gated helpers. Don't set the endpoint in `.env`, because tests read that file; use the `LANGFUSE_*` variables, which only docker compose reads.
 - **Dockerfiles** copy each `libs/*/src` explicitly, so a service that gains a workspace lib dependency needs a new `COPY` line. A new package also needs adding to `mypy_path` and coverage `source` in the root `pyproject.toml`.
 
 ## Conventions

@@ -16,7 +16,9 @@ class StubJudge:
 
     async def generate(self, prompt: str) -> GenerationResult:
         self.prompts.append(prompt)
-        return GenerationResult(text=self.response_text, prompt_tokens=0, completion_tokens=0)
+        return GenerationResult(
+            text=self.response_text, model="stub", prompt_tokens=0, completion_tokens=0
+        )
 
 
 @pytest.fixture

@@ -9,7 +9,6 @@ built-in no-op ``TracerProvider``: no thread, no network, no test noise.
 
 from opentelemetry import trace
 from opentelemetry.exporter.otlp.proto.http.trace_exporter import OTLPSpanExporter
-from opentelemetry.instrumentation.httpx import HTTPXClientInstrumentor
 from opentelemetry.sdk.resources import Resource
 from opentelemetry.sdk.trace import TracerProvider
 from opentelemetry.sdk.trace.export import BatchSpanProcessor
@@ -26,6 +25,8 @@ def configure_tracing(settings: BaseServiceSettings) -> None:
     """
     if not settings.otel_exporter_endpoint:
         return
+    from opentelemetry.instrumentation.httpx import HTTPXClientInstrumentor
+
     resource = Resource.create({"service.name": settings.service_name})
     provider = TracerProvider(resource=resource)
     exporter = OTLPSpanExporter(endpoint=settings.otel_exporter_endpoint)

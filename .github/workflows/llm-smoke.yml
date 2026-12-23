@@ -5,6 +5,13 @@ on:
   push:
     branches: [main]
 
+permissions:
+  id-token: write
+  contents: read
+
+env:
+  AWS_REGION: eu-west-1
+
 jobs:
   smoke:
     runs-on: ubuntu-latest
@@ -14,23 +21,26 @@ jobs:
       - name: Check secret presence
         id: gate
         env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          AWS_DEPLOY_ROLE_ARN: ${{ secrets.AWS_DEPLOY_ROLE_ARN }}
         run: |
-          if [ -n "$GEMINI_API_KEY" ]; then
-            echo "have_key=true" >> "$GITHUB_OUTPUT"
+          if [ -n "$AWS_DEPLOY_ROLE_ARN" ]; then
+            echo "have_role=true" >> "$GITHUB_OUTPUT"
           else
-            echo "have_key=false" >> "$GITHUB_OUTPUT"
-            echo "GEMINI_API_KEY secret not present; skipping smoke tests."
+            echo "have_role=false" >> "$GITHUB_OUTPUT"
+            echo "AWS_DEPLOY_ROLE_ARN secret not present; skipping smoke tests."
           fi
+      - uses: aws-actions/configure-aws-credentials@v4
+        if: steps.gate.outputs.have_role == 'true'
+        with:
+          role-to-assume: ${{ secrets.AWS_DEPLOY_ROLE_ARN }}
+          aws-region: ${{ env.AWS_REGION }}
       - uses: astral-sh/setup-uv@v5
-        if: steps.gate.outputs.have_key == 'true'
+        if: steps.gate.outputs.have_role == 'true'
         with:
           python-version: "3.12"
       - name: Install
-        if: steps.gate.outputs.have_key == 'true'
+        if: steps.gate.outputs.have_role == 'true'
         run: uv sync --all-packages
       - name: Run real-LLM smoke tests
-        if: steps.gate.outputs.have_key == 'true'
-        env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        if: steps.gate.outputs.have_role == 'true'
         run: uv run pytest -q -k "llm_smoke" --no-cov

@@ -20,6 +20,8 @@ on Fargate, Amazon RDS for PostgreSQL, ECR, CloudWatch Logs, and a public ALB.
 1. Create or choose an AWS account and enable Bedrock model access for:
    `amazon.titan-embed-text-v2:0` and `amazon.nova-micro-v1:0`.
 2. Create a GitHub Actions deploy role that trusts your repository through OIDC.
+   The `llm-smoke` workflow uses the same role, so it also needs
+   `bedrock:InvokeModel` on the two models above.
 3. Create these GitHub repository secrets:
    - `AWS_ACCOUNT_ID`
    - `AWS_DEPLOY_ROLE_ARN`

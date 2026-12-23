@@ -4,7 +4,6 @@
 
 - [uv](https://docs.astral.sh/uv/) ≥ 0.5 (manages Python 3.12 automatically)
 - Docker + Docker Compose
-- `make`
 
 ## Steps
 
@@ -12,8 +11,10 @@
 cp .env.example .env          # local config (never commit .env)
 uv sync --all-packages        # creates .venv, installs all workspace members
 uv run pre-commit install     # git hooks
-make check                    # lint + typecheck + tests — must be green
-make up                       # postgres + all services
+uv run ruff check . && uv run ruff format --check .   # lint
+uv run mypy .                 # typecheck
+uv run pytest --cov           # tests — all gates must be green
+docker compose up -d --build  # postgres + all services
 ```
 
 Verify: `curl localhost:8001/health` … `:8004/health` all return
@@ -23,10 +24,11 @@ Verify: `curl localhost:8001/health` … `:8004/health` all return
 
 | Command | Purpose |
 |---|---|
-| `make fmt` | auto-fix lint + format |
-| `make lint` / `make typecheck` / `make test` | individual gates |
-| `make check` | all gates (run before every commit) |
-| `make up` / `make down` | local stack |
+| `uv run ruff check --fix . && uv run ruff format .` | auto-fix lint + format |
+| `uv run ruff check . && uv run ruff format --check .` | lint gate |
+| `uv run mypy .` | typecheck gate |
+| `uv run pytest --cov` | test gate (run all gates before every commit) |
+| `docker compose up -d --build` / `docker compose down` | local stack |
 | `uv add <pkg> --package rag-<svc>` | add a dependency to one service |
 
 ## Repository conventions

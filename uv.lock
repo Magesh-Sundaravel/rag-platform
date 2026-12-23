@@ -1345,6 +1345,7 @@ version = "0.1.0"
 source = { editable = "services/generation" }
 dependencies = [
     { name = "httpx" },
+    { name = "opentelemetry-api" },
     { name = "rag-common" },
     { name = "rag-contracts" },
     { name = "rag-guardrails" },
@@ -1355,6 +1356,7 @@ dependencies = [
 [package.metadata]
 requires-dist = [
     { name = "httpx", specifier = ">=0.28" },
+    { name = "opentelemetry-api", specifier = ">=1.29" },
     { name = "rag-common", editable = "libs/common" },
     { name = "rag-contracts", editable = "libs/contracts" },
     { name = "rag-guardrails", editable = "libs/guardrails" },

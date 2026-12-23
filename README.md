@@ -83,5 +83,6 @@ terraform apply
 | 8 | RAGAS evaluation framework | ✅ |
 | 9 | Guardrails + OpenTelemetry | ✅ |
 | 10 | AWS deployment: Terraform, ECS Fargate, RDS PostgreSQL | ⏳ |
+| 11 | RAG observability: Langfuse Cloud | ⏳ |
 
 See [PROJECT_STATUS.md](PROJECT_STATUS.md) for live progress.

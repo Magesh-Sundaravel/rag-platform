@@ -14,3 +14,4 @@ class Settings(BaseServiceSettings):
     generation_provider: Literal["fake", "bedrock"] = "fake"
     request_timeout_seconds: float = 10.0
     retrieval_retries: int = 2
+    trace_capture_content: bool = False

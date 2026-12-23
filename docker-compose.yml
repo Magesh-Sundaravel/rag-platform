@@ -69,6 +69,8 @@ services:
     environment:
       RAG_ENVIRONMENT: dev
       RAG_DATABASE_URL: postgresql+asyncpg://rag:rag_dev_password@postgres:5432/rag
+      RAG_OTEL_EXPORTER_ENDPOINT: ${LANGFUSE_OTLP_ENDPOINT:-}
+      OTEL_EXPORTER_OTLP_HEADERS: ${LANGFUSE_OTLP_HEADERS:-}
     ports:
       - "8003:8003"
     depends_on:
@@ -82,6 +84,9 @@ services:
     environment:
       RAG_ENVIRONMENT: dev
       RAG_RETRIEVAL_URL: http://retrieval:8003
+      RAG_OTEL_EXPORTER_ENDPOINT: ${LANGFUSE_OTLP_ENDPOINT:-}
+      OTEL_EXPORTER_OTLP_HEADERS: ${LANGFUSE_OTLP_HEADERS:-}
+      RAG_TRACE_CAPTURE_CONTENT: ${LANGFUSE_CAPTURE_CONTENT:-false}
     ports:
       - "8004:8004"
     depends_on:

@@ -105,6 +105,7 @@ class BedrockGenerationProvider:
         usage = response.get("usage", {})
         return GenerationResult(
             text=text,
+            model=self.model,
             prompt_tokens=int(usage.get("inputTokens", 0)),
             completion_tokens=int(usage.get("outputTokens", 0)),
         )

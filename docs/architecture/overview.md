@@ -120,6 +120,12 @@ exporting spans and propagating trace context over the generation ->
 retrieval HTTP call is gated on `RAG_OTEL_EXPORTER_ENDPOINT` — unset (the
 local/CI default) leaves tracing as a genuine no-op.
 
+With an endpoint set to Langfuse Cloud, each `/query` becomes one trace with
+`retrieve` and `generate` steps: chunk ids and scores, model, token usage and
+outcome (ADR-0010). Text is sent only when `RAG_TRACE_CAPTURE_CONTENT` is on,
+and is redacted first; it stays off in production. Exception messages are
+stripped from every exported span and appear only in the service logs.
+
 ## Key decisions
 
 See `docs/adr/`: monorepo+uv (0001), microservice boundaries (0002),
